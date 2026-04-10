@@ -583,3 +583,36 @@ input:focus, select:focus, textarea:focus {
     align-items: flex-start;
   }
 }
+
+.success-banner {
+  background: rgba(22, 163, 74, 0.12);
+  border: 1px solid rgba(22, 163, 74, 0.22);
+  color: #bbf7d0;
+  padding: 14px 16px;
+  border-radius: 14px;
+}
+
+.pill.success {
+  color: #bbf7d0;
+  border-color: rgba(22, 163, 74, 0.2);
+}
+
+.compact {
+  margin: 4px 0 0;
+}
+
+.accent-outline {
+  border-color: rgba(91, 124, 250, 0.35);
+}
+
+.register-card {
+  width: min(760px, 100%);
+}
+
+.hint-card {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(91, 124, 250, 0.08);
+  border: 1px solid rgba(91, 124, 250, 0.18);
+  color: #dbe7ff;
+}

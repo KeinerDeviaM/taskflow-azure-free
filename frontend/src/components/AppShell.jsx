@@ -28,6 +28,11 @@ export default function AppShell() {
           <NavLink to="/app/tasks" className="nav-link">
             Tareas
           </NavLink>
+          {user?.role === 'ADMIN' && (
+            <NavLink to="/app/users" className="nav-link">
+              Usuarios
+            </NavLink>
+          )}
         </nav>
 
         <div className="sidebar-footer">
@@ -44,7 +49,7 @@ export default function AppShell() {
             <p>{user?.email}</p>
           </div>
           <button className="ghost-button" onClick={handleLogout}>
-            Cerrar sesiÃ³n
+            Cerrar sesión
           </button>
         </header>
 

@@ -1,14 +1,12 @@
 const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080'
 
 async function request(path, options = {}) {
-  const mergedHeaders = {
-    'Content-Type': 'application/json',
-    ...(options.headers || {})
-  }
-
   const response = await fetch(`${API_BASE}${path}`, {
     ...options,
-    headers: mergedHeaders
+    headers: {
+      'Content-Type': 'application/json',
+      ...(options.headers || {})
+    }
   })
 
   if (!response.ok) {
@@ -37,6 +35,11 @@ export const authApi = {
       method: 'POST',
       body: JSON.stringify(payload)
     }),
+  register: (payload) =>
+    request('/api/auth/register', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
   refresh: (payload) =>
     request('/api/auth/refresh', {
       method: 'POST',
@@ -44,6 +47,12 @@ export const authApi = {
     }),
   me: (token) =>
     request('/api/auth/me', {
+      headers: {
+        Authorization: `Bearer ${token}`
+      }
+    }),
+  listUsers: (token) =>
+    request('/api/auth/users', {
       headers: {
         Authorization: `Bearer ${token}`
       }
